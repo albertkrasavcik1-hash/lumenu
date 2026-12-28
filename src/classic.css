@@ -1,0 +1,21 @@
+/* LUMEN classic monochrome theme: no blue or violet accents */
+:root{color-scheme:dark}
+main{--accent:#d7d7d7!important;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.07),transparent 42%),var(--bg)!important}
+main.light{--accent:#292929!important;background:radial-gradient(ellipse at 50% 0%,rgba(0,0,0,.035),transparent 42%),var(--bg)!important}
+html,body,#root,main,.shell{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+.logo,.profileLogo{background:linear-gradient(145deg,#f4f4f4,#a9a9a9 55%,#666)!important;color:#111!important;box-shadow:0 5px 22px #0002!important}
+.blue,.violet,.green,.orange{background:linear-gradient(145deg,#777,#343434)!important;color:#fff!important}
+main.light .blue,main.light .violet,main.light .green,main.light .orange{background:linear-gradient(145deg,#d8d8d8,#888)!important;color:#171717!important}
+.line em{background:#d8d8d8!important;color:#171717!important}
+main.light .line em{background:#333!important;color:#fff!important}
+.outgoing{background:linear-gradient(135deg,#555,#303030)!important;color:#fff!important}
+.outgoing small,.audioTrack small{color:#ddd!important}
+.send,.recordButton,.photoCamera{background:#dedede!important;color:#171717!important;box-shadow:0 4px 14px #0002!important}
+main.light .send,main.light .recordButton,main.light .photoCamera{background:#292929!important;color:#fff!important}
+.recordButton.recording{background:#a84c4c!important;color:#fff!important}
+.heading span{color:var(--muted)!important}
+.nav button.active,.textButton{color:var(--text)!important}
+.themeCard.selected{border-color:var(--muted)!important}
+.preview.darkPreview,.preview.lightPreview{background:#777!important;color:#fff!important}
+.glass{box-shadow:0 12px 38px #00000012,inset 0 1px 0 #ffffff24!important}
+button:focus-visible{outline-color:var(--muted)!important}
