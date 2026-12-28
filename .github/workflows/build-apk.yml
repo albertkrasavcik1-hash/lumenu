@@ -19,7 +19,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -49,7 +48,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: lumen-build-${{ github.run_number }}
-          name: LUMEN Android build #${{ github.run_number }}
+          name: 'LUMEN Android build #${{ github.run_number }}'
           body: |
             LUMEN Android APK build.
             Download the app-debug.apk asset below. This is a direct APK file, not a ZIP archive.
