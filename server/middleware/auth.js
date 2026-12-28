@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken';
 
 export function requireAuth(req, res, next) {
   const header = req.headers.authorization || '';
-  const match = header.match(/^Bearer\\s+(.+)$/i);
+  const match = header.match(/^Bearer\s+(.+)$/i);
   if (!match) return res.status(401).json({ error: 'Требуется вход в аккаунт.' });
 
   try {
