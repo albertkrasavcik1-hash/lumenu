@@ -62,3 +62,14 @@ input{transition:color .25s ease,opacity .25s ease}
     animation:none!important;filter:none!important
   }
 }
+
+
+/* Layout hotfix: keep fixed navigation attached to the viewport.
+   Transforms on .shell created a containing block and shifted the app
+   halfway off-screen on some Android WebViews. */
+html,body,#root,main{width:100%;max-width:100%;overflow-x:hidden}
+.shell{width:100%;max-width:560px;margin-left:auto;margin-right:auto;animation:none!important;transform:none!important;filter:none!important}
+.nav{position:fixed!important;left:50%!important;right:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:min(520px,calc(100vw - 28px))!important;max-width:calc(100vw - 28px)!important;transform:translateX(-50%)!important;animation:none!important;filter:none!important}
+@media(max-width:600px){.shell{padding-left:18px;padding-right:18px}.nav{width:calc(100vw - 28px)!important}}
+/* Keep screen transitions on content only; never animate the fixed nav container. */
+.top,.settings,.chatList,.profile,.search,.sectionTitle,.conversation,.chatHeader,.composer{animation-name:lumenScreenIn}
