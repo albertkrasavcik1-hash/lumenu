@@ -4,6 +4,7 @@ import cors from 'cors';
 import { createServer } from 'node:http';
 import { Server } from 'socket.io';
 import { checkDatabase } from './db.js';
+import authRoutes from './auth.js';
 
 const app = express();
 const httpServer = createServer(app);
@@ -18,6 +19,7 @@ app.use(cors({
   methods: ['GET', 'POST'],
 }));
 app.use(express.json({ limit: '1mb' }));
+app.use('/api/auth', authRoutes);
 
 app.get('/health', async (_req, res) => {
   const database = await checkDatabase();
@@ -41,6 +43,11 @@ io.on('connection', (socket) => {
     service: 'LUMEN',
     connected: true,
   });
+});
+
+app.use((error, _req, res, _next) => {
+  console.error('LUMEN request failed:', error.message);
+  res.status(500).json({ error: 'Внутренняя ошибка сервера.' });
 });
 
 httpServer.listen(port, '0.0.0.0', () => {
