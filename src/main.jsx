@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MessageCircle, Users, Settings, Search, Plus, Moon, Sun, ArrowLeft, Send, Paperclip, MoreHorizontal, CheckCheck, Mic, Square, Play, Pause, Camera, ImagePlus } from 'lucide-react';
 import './style.css';
+import './classic.css';
 
 const demoChats = [
  {id:1,name:'Александр',user:'@alex_777',message:'Увидимся сегодня?',time:'16:42',unread:2,color:'blue',online:true},
