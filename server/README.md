@@ -7,6 +7,8 @@ Initial Node.js API and PostgreSQL foundation for LUMEN.
 - `GET /health` — reports API and database connection status.
 - `POST /api/auth/register` — creates an account.
 - `POST /api/auth/login` — signs in and returns a short-lived access token (7 days).
+- `GET /api/auth/me` — returns the signed-in account (Bearer token required).
+- `GET /api/users/search?username=name` — finds an exact username (Bearer token required).
 - Socket.IO connection — basic realtime transport handshake.
 
 Registration JSON:
