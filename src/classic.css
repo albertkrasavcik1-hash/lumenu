@@ -62,12 +62,11 @@ main.light .send,main.light .recordButton,main.light .photoCamera{background:#29
 button:focus-visible{outline-color:var(--muted)!important}
 
 
-/* OPPO Sans-inspired typography across the whole LUMEN interface.
-   Use the installed OPPO Sans when available; otherwise fall back cleanly. */
+/* Each device uses its own native system font automatically */
 html,body,#root,main,.shell,
 button,input,textarea,select,
 h1,h2,h3,h4,p,span,label,strong,small,
 .message,.chatTitle,.heading,.profileName {
-  font-family:"OPPO Sans","OPPOSans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
   font-synthesis:none;
 }
