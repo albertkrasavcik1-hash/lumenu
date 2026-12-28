@@ -1,31 +1,59 @@
 name: Build LUMEN APK
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
+
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: actions/setup-java@v4
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-      - run: npm install
-      - run: npm run build
-      - run: npx cap add android
-      - run: npx cap sync android
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Sync Android project
+        run: npx cap sync android
+
       - name: Build debug APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Publish direct APK download
+        uses: softprops/action-gh-release@v2
         with:
-          name: LUMEN-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 14
+          tag_name: lumen-build-${{ github.run_number }}
+          name: LUMEN Android build #${{ github.run_number }}
+          body: |
+            LUMEN Android APK build.
+            Download the app-debug.apk asset below. This is a direct APK file, not a ZIP archive.
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          draft: false
+          prerelease: true
+          generate_release_notes: false
