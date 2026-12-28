@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { Server } from 'socket.io';
 import { checkDatabase } from './db.js';
 import authRoutes from './auth.js';
+import userRoutes from './users.js';
 
 const app = express();
 const httpServer = createServer(app);
@@ -20,6 +21,7 @@ app.use(cors({
 }));
 app.use(express.json({ limit: '1mb' }));
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 
 app.get('/health', async (_req, res) => {
   const database = await checkDatabase();
