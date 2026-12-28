@@ -1,23 +1,65 @@
 # LUMEN backend
 
-This folder contains the first backend scaffold for LUMEN.
+Initial Node.js API and PostgreSQL foundation for LUMEN.
 
-## Current endpoints
+## API
 
-- `GET /health` — confirms that the API process is running.
-- Socket.IO connection — confirms that a client can establish a realtime connection.
+- `GET /health` — reports API and database connection status.
+- `POST /api/auth/register` — creates an account.
+- `POST /api/auth/login` — signs in and returns a short-lived access token (7 days).
+- Socket.IO connection — basic realtime transport handshake.
 
-## Important
+Registration JSON:
+```json
+{
+  "username": "alex_123",
+  "displayName": "Alex",
+  "password": "use-a-long-unique-password"
+}
+```
 
-This is only the connection foundation. It does not yet provide accounts, authentication,
-message storage, private chat authorization, or file uploads. Do not treat it as a
-production messenger or expose private user data through it.
+Login JSON:
+```json
+{
+  "username": "alex_123",
+  "password": "use-the-same-password"
+}
+```
+
+Passwords are hashed with bcrypt before storage. Authentication requests are rate-limited.
+Database queries use parameters. Never send a password or JWT secret in a public issue,
+commit, screenshot, or chat.
+
+## Database
+
+The initial schema is in `db/schema.sql`. Apply it to a new PostgreSQL database
+before using registration or login.
+
+## Configuration
+
+Copy `.env.example` to `.env` and set:
+
+- `DATABASE_URL` — private PostgreSQL connection string.
+- `JWT_SECRET` — random secret of at least 32 characters.
+- `DATABASE_SSL=true` only if the database provider requires TLS.
+- `ALLOWED_ORIGINS` — exact trusted web origins, comma-separated.
+
+Keep `.env` out of Git. Do not commit credentials.
 
 ## Run locally
 
-1. Install Node.js 22 or newer.
-2. Run `npm install` in this folder.
-3. Copy `.env.example` to `.env` and configure trusted origins.
-4. Run `npm start`.
+Requires Node.js 22 or newer.
+
+```sh
+npm install
+npm start
+```
 
 The server listens on port 3001 by default.
+
+## Current limitations
+
+This is an early backend scaffold. Account endpoints are implemented but cannot work until
+a PostgreSQL database and server secrets are configured. Messaging endpoints, authorization
+for conversation membership, media uploads, push notifications, and production deployment
+are not implemented yet. Do not expose this service as a production messenger yet.
