@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import { createServer } from 'node:http';
 import { Server } from 'socket.io';
+import { checkDatabase } from './db.js';
 
 const app = express();
 const httpServer = createServer(app);
@@ -18,11 +19,13 @@ app.use(cors({
 }));
 app.use(express.json({ limit: '1mb' }));
 
-app.get('/health', (_req, res) => {
+app.get('/health', async (_req, res) => {
+  const database = await checkDatabase();
   res.json({
     ok: true,
     service: 'LUMEN',
     status: 'server-online',
+    database,
   });
 });
 
