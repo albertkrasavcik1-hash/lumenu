@@ -1,0 +1,6 @@
+{
+  "appId": "com.lumen.messenger",
+  "appName": "LUMEN",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}
