@@ -86,4 +86,33 @@ router.post('/login', authLimiter, requireDatabase, async (req, res, next) => {
   }
 });
 
+
+router.get('/me', requireDatabase, async (req, res, next) => {
+  try {
+    const header = req.headers.authorization || '';
+    const match = header.match(/^Bearer\s+(.+)$/i);
+    if (!match) return res.status(401).json({ error: 'Требуется вход в аккаунт.' });
+
+    let payload;
+    try {
+      payload = jwt.verify(match[1], process.env.JWT_SECRET, {
+        issuer: 'lumen-server',
+        audience: 'lumen-app',
+      });
+    } catch {
+      return res.status(401).json({ error: 'Сессия истекла. Войдите снова.' });
+    }
+
+    const result = await pool.query(
+      'SELECT id, username, display_name, avatar_url, created_at FROM users WHERE id = $1 LIMIT 1',
+      [payload.sub],
+    );
+    if (!result.rows[0]) return res.status(401).json({ error: 'Аккаунт не найден.' });
+    return res.json({ user: result.rows[0] });
+  } catch (error) {
+    next(error);
+  }
+});
+
+
 export default router;
